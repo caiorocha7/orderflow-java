@@ -7,7 +7,7 @@ COPY . .
 RUN npx ng build --configuration production
 
 # Nginx serve o frontend e encaminha /api ao backend: mesma origem, sem CORS e com cookie SameSite.
-FROM nginx:1.30-alpine
+FROM nginx:1.31-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist/frontend/browser /usr/share/nginx/html
 EXPOSE 80
